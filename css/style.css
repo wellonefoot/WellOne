@@ -2350,7 +2350,7 @@ html.product-image-viewer-open,html.product-image-viewer-open body{overflow:hidd
 }
 
 
-/* v55 responsive header back control: visible on every device */
+/* v55 responsive header back control */
 .header-back{
   display:grid!important;
 }
@@ -2432,7 +2432,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 
-/* Keep the product-page text back link removed; header back remains visible on every device. */
+/* Keep the product-page text back link removed; header back remains mobile-only. */
 .detail-back-link{display:none!important;}
 
 /* Benefits are a stable grid, never a horizontal slider. */
@@ -3376,4 +3376,25 @@ html.catalog-filter-open,html.catalog-filter-open body{overflow:hidden!important
 @media(prefers-reduced-motion:reduce){
   .three-dot-loader>span,.customer-data-loader.three-dot-loader>span,.catalog-search-minimal-loader.three-dot-loader>span{animation:none!important;opacity:.72;}
   #productsSection.is-switching-products::after,.shimmer:before,.skeleton-card:before,.skeleton-product:before{animation:none!important;opacity:1;}
+}
+
+/* Back navigation: keep the existing control visible at every viewport size. */
+.header.site-header .nav-wrap > button.header-back[data-header-back]{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  flex-shrink:0!important;
+  place-items:center!important;
+  position:relative!important;
+  z-index:1!important;
+}
+@media (min-width:781px){
+  .header.site-header .nav-wrap > button.header-back[data-header-back]{
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+  }
 }
