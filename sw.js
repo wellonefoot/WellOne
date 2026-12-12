@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_VERSION = 'shopizo-customer-brand-v2';
+const CACHE_VERSION = 'shopizo-customer-brand-v3-back-nav';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const IMAGE_CACHE = `${CACHE_VERSION}-images`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
@@ -17,7 +17,9 @@ const SHELL_ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await Promise.allSettled(SHELL_ASSETS.map(asset => cache.add(asset)));
+    await Promise.allSettled(SHELL_ASSETS.map(asset => cache.add(
+      asset.startsWith('./css/style.css?') ? new Request(asset, {cache:'reload'}) : asset
+    )));
     await self.skipWaiting();
   })());
 });

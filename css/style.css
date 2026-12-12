@@ -2350,9 +2350,9 @@ html.product-image-viewer-open,html.product-image-viewer-open body{overflow:hidd
 }
 
 
-/* v55 mobile-only minimal header back control */
+/* v55 responsive header back control: visible on every device */
 .header-back{
-  display:none!important;
+  display:grid!important;
 }
 @media (max-width:780px){
   .header.site-header{
@@ -2432,7 +2432,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 
-/* Keep the product-page text back link removed; header back remains mobile-only. */
+/* Keep the product-page text back link removed; header back remains visible on every device. */
 .detail-back-link{display:none!important;}
 
 /* Benefits are a stable grid, never a horizontal slider. */
